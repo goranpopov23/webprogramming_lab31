@@ -1,8 +1,7 @@
 package mk.ukim.finki.wp.lab.service.impl;
 
 import mk.ukim.finki.wp.lab.model.Author;
-import mk.ukim.finki.wp.lab.repository.AuthorRepository;
-import mk.ukim.finki.wp.lab.repository.impl.AuthorRepositoryImpl;
+import mk.ukim.finki.wp.lab.repository.jpa.AuthorRepository;
 import mk.ukim.finki.wp.lab.service.AuthorService;
 import org.springframework.stereotype.Service;
 
@@ -12,7 +11,7 @@ import java.util.List;
 public class AuthorServiceImpl implements AuthorService {
     private final AuthorRepository authorRepository;
 
-    public AuthorServiceImpl(AuthorRepositoryImpl authorRepository) {
+    public AuthorServiceImpl(AuthorRepository authorRepository) {
         this.authorRepository = authorRepository;
     }
 
@@ -23,6 +22,6 @@ public class AuthorServiceImpl implements AuthorService {
 
     @Override
     public Author findById(Long id) {
-        return authorRepository.findAll().stream().filter(r -> r.getId().equals(id)).findFirst().orElse(null);
+        return authorRepository.findById(id).orElse(null);
     }
 }

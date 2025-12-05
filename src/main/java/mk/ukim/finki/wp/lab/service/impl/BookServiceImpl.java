@@ -1,19 +1,17 @@
 package mk.ukim.finki.wp.lab.service.impl;
 
-import mk.ukim.finki.wp.lab.bootstrap.DataHolder;
 import mk.ukim.finki.wp.lab.model.Book;
-import mk.ukim.finki.wp.lab.repository.impl.BookRepositoryImpl;
+import mk.ukim.finki.wp.lab.repository.jpa.BookRepository;
 import mk.ukim.finki.wp.lab.service.BookService;
 import org.springframework.stereotype.Service;
 
-import javax.naming.directory.InvalidAttributesException;
 import java.util.List;
 
 @Service
 public class BookServiceImpl implements BookService {
-    private final BookRepositoryImpl bookRepository;
+    private final BookRepository bookRepository;
 
-    public BookServiceImpl(BookRepositoryImpl bookRepository){
+    public BookServiceImpl(BookRepository bookRepository){
         this.bookRepository = bookRepository;
     }
 
@@ -27,11 +25,11 @@ public class BookServiceImpl implements BookService {
         if(text == null || text.isEmpty() || rating == null){
             throw new IllegalArgumentException();
         }
-        return bookRepository.searchBooks(text,rating);
+        return bookRepository.findAllByTitleContainingIgnoreCaseAndAverageRatingGreaterThanEqual(text,rating);
     }
     @Override
     public Book findById(Long id) {
-        return bookRepository.findById(id);
+        return bookRepository.findById(id).orElse(null);
     }
 
     @Override

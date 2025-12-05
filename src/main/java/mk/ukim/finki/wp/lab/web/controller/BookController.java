@@ -4,8 +4,6 @@ import mk.ukim.finki.wp.lab.model.Author;
 import mk.ukim.finki.wp.lab.model.Book;
 import mk.ukim.finki.wp.lab.service.AuthorService;
 import mk.ukim.finki.wp.lab.service.BookService;
-import mk.ukim.finki.wp.lab.service.impl.AuthorServiceImpl;
-import mk.ukim.finki.wp.lab.service.impl.BookServiceImpl;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -18,7 +16,7 @@ public class BookController {
     private final BookService bookService;
     private final AuthorService authorService;
 
-    public BookController(BookServiceImpl bookService, AuthorServiceImpl authorService) {
+    public BookController(BookService bookService, AuthorService authorService) {
         this.bookService = bookService;
         this.authorService = authorService;
     }
@@ -109,6 +107,4 @@ public class BookController {
 
         return "redirect:/books";
     }
-
-
 }
